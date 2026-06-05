@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AROMAGIC.PRO — Масляная парфюмерия премиум класса</title>
+  <meta name="description" content="Оригинальная масляная парфюмерия по мотивам нишевых и премиальных брендов. Высокая концентрация, стойкость от 6 часов. Доставка по всей Беларуси." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --gold:        #a87c3e;
+  --gold-light:  #c9a96e;
+  --gold-dark:   #7a5a28;
+  --black:       #f5f0eb;
+  --dark:        #ede7df;
+  --dark-2:      #faf7f3;
+  --dark-3:      #f0ebe4;
+  --dark-4:      #e0d8cd;
+  --text:        #2a2520;
+  --text-muted:  #6b5f52;
+  --text-dim:    #a09080;
+  --white:       #1a1410;
+  --red:         #b03020;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Montserrat', sans-serif;
+
+  --radius:   4px;
+  --radius-lg: 8px;
+  --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --shadow: 0 8px 40px rgba(100,70,30,0.12);
+  --shadow-gold: 0 0 30px rgba(168,124,62,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+img { display: block; max-width: 100%; }
+a  { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark-3); }
+::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 3px; }
+
+::selection { background: var(--gold); color: #fff; }
+
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 0 2rem;
+  height: 72px;
+  background: rgba(245,240,235,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(168,124,62,0.15);
+  transition: height var(--transition), border-color var(--transition),
+              box-shadow var(--transition), background var(--transition);
+}
+
+.site-header.scrolled {
+  height: 60px;
+  border-bottom-color: rgba(168,124,62,0.3);
+  box-shadow: 0 2px 20px rgba(100,70,30,0.08);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 44px;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  min-width: 120px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--text);
+  font-weight: 300;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+  transform-origin: left;
+}
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.search-btn, .cart-btn, .menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn:hover, .cart-btn:hover, .menu-btn:hover { color: var(--gold); }
+
+.cart-btn {
+  position: relative;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(168,124,62,0.3);
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.cart-btn:hover {
+  border-color: var(--gold);
+  background: rgba(168,124,62,0.08);
+}
+
+.cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  width: 18px; height: 18px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(168,124,62,0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 20%, rgba(168,124,62,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(210,190,160,0.12) 0%, transparent 60%);
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.hero-line {
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(168,124,62,0.25) 30%, rgba(168,124,62,0.25) 70%, transparent);
+  transform: translateX(-50%);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  padding: 0 1.5rem;
+  animation: heroReveal 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes heroReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '— ';
+  opacity: 0.5;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 10rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 0.2em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.hero-domain {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  font-weight: 300;
+  letter-spacing: 0.5em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  max-width: 420px;
+  margin: 0 auto 3.5rem;
+  line-height: 1.9;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.2rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+}
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(168,124,62,0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(168,124,62,0.4);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: var(--dark-3);
+  color: var(--text);
+  border: 1px solid var(--dark-4);
+}
+
+.btn-dark:hover {
+  background: var(--dark-4);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero-social {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.hero-social a {
+  color: var(--text-dim);
+  transition: color var(--transition);
+  font-size: 1rem;
+}
+
+.hero-social a:hover { color: var(--gold); }
+
+.hero-social::before,
+.hero-social::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--text-dim);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator span {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold-dark), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%       { opacity: 0.8; transform: scaleY(1.1); }
+}
+
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.hero-logo-svg {
+  width: clamp(100px, 18vw, 160px);
+  height: auto;
+  filter: drop-shadow(0 4px 18px rgba(168,124,62,0.22));
+  animation: logoPulse 4s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { filter: drop-shadow(0 4px 18px rgba(168,124,62,0.22)); }
+  50%       { filter: drop-shadow(0 6px 28px rgba(168,124,62,0.4)); }
+}
+
+.hero-title-en {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.hero-title-en em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+section { padding: 8rem 2.5rem; }
+
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.section-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.9;
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.divider::after {
+  content: '';
+  position: absolute;
+  top: -2px; left: 0;
+  width: 6px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.catalog-section {
+  background: var(--dark);
+}
+
+.catalog-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.catalog-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+  align-items: center;
+}
+
+.filter-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-right: 0.5rem;
+}
+
+.filter-chip {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--dark-4);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--dark-2);
+  font-family: var(--font-body);
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(168,124,62,0.08);
+}
+
+.sort-select {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b5f52'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  padding-right: 2rem;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+.sidebar-section {
+  margin-bottom: 2.5rem;
+}
+
+.sidebar-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--dark-4);
+}
+
+.sidebar-link {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.35rem 0;
+  transition: color var(--transition);
+  cursor: pointer;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  color: var(--gold);
+}
+
+.sidebar-link.active {
+  font-weight: 500;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  group: true;
+}
+
+.product-card:hover {
+  border-color: rgba(168,124,62,0.4);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow), var(--shadow-gold);
+}
+
+.product-image {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--dark-3);
+  overflow: hidden;
+  border-bottom: 1px solid var(--dark-4);
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1.5rem;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.06);
+}
+
+.product-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.badge-new {
+  background: var(--gold);
+  color: #fff;
+}
+
+.badge-out {
+  background: var(--dark-3);
+  color: var(--text-dim);
+  border: 1px solid var(--dark-4);
+}
+
+.product-quick-add {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(245,240,235,0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover .product-quick-add {
+  transform: translateY(0);
+}
+
+.product-info {
+  padding: 1.2rem 1.4rem 1.4rem;
+}
+
+.product-brand {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.product-desc {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.product-price sub {
+  font-size: 0.7rem;
+  bottom: 0;
+  color: var(--text-dim);
+  margin-left: 2px;
+}
+
+.icon-btn {
+  width: 34px; height: 34px;
+  border: 1px solid var(--dark-4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-3);
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(168,124,62,0.08);
+}
+
+/* Load more */
+.load-more-wrap {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(200,185,165,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  border-radius: var(--radius-lg);
+  max-width: 1100px;
+  width: 100%;
+  margin: auto;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 20px 60px rgba(100,70,30,0.15);
+}
+
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.modal-image-side {
+  background: var(--dark-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  min-height: 500px;
+  position: relative;
+}
+
+.modal-image-side img {
+  max-height: 380px;
+  object-fit: contain;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.modal-close:hover { color: var(--gold); border-color: var(--gold); background: rgba(168,124,62,0.08); }
+
+.modal-back {
+  position: absolute;
+  top: 1.5rem; left: 1.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color var(--transition);
+}
+
+.modal-back:hover { color: var(--gold); }
+
+.modal-info {
+  padding: 3.5rem 3rem;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.modal-brand {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.modal-price {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+}
+
+.volume-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 0.7rem;
+}
+
+.volume-select {
+  background: var(--dark-3);
+  border: 1px solid var(--dark-4);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+  width: 160px;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: border-color var(--transition);
+}
+
+.volume-select:focus { border-color: var(--gold); }
+
+.add-to-cart-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: var(--transition);
+  margin-bottom: 2.5rem;
+}
+
+.add-to-cart-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(168,124,62,0.35);
+}
+
+.notes-section { margin-bottom: 2rem; }
+
+.note-group { margin-bottom: 0.8rem; }
+
+.note-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.note-text {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.note-text a { color: var(--gold); }
+
+.modal-description {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--dark-4);
+}
+
+.similar-section {
+  padding: 3rem 3rem;
+  border-top: 1px solid var(--dark-4);
+  background: var(--dark);
+}
+
+.similar-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+}
+
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.similar-card {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.similar-card:hover {
+  border-color: rgba(168,124,62,0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(100,70,30,0.1);
+}
+
+.similar-img {
+  aspect-ratio: 1;
+  background: var(--dark-3);
+}
+
+.similar-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1rem;
+}
+
+.similar-info { padding: 0.8rem; }
+
+.similar-name {
+  font-size: 0.72rem;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+
+.similar-price {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.out-badge {
+  font-size: 0.6rem;
+  color: var(--red);
+  letter-spacing: 0.08em;
+}
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(180,160,130,0.5);
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(480px, 100vw);
+  height: 100vh;
+  background: var(--dark-2);
+  border-left: 1px solid var(--dark-4);
+  display: flex;
+  flex-direction: column;
+  z-index: 3001;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: -8px 0 40px rgba(100,70,30,0.12);
+}
+
+.cart-overlay.open .cart-drawer {
+  transform: translateX(0);
+}
+
+.cart-header {
+  padding: 1.8rem 2rem;
+  border-bottom: 1px solid var(--dark-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--white);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 2rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--dark-3);
+}
+
+.cart-item-img {
+  width: 80px; height: 80px;
+  background: var(--dark-3);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cart-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+.cart-item-name {
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.cart-item-meta {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 0.6rem;
+}
+
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.qty-btn {
+  width: 24px; height: 24px;
+  border: 1px solid var(--dark-4);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.qty-num {
+  font-size: 0.82rem;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.cart-item-price {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-dim);
+  transition: color var(--transition);
+  font-size: 0.8rem;
+  padding: 2px;
+}
+
+.remove-btn:hover { color: var(--red); }
+
+.cart-footer {
+  padding: 1.8rem 2rem;
+  border-top: 1px solid var(--dark-4);
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1rem 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--dark-4);
+}
+
+.cart-total-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.cart-total-price {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.order-modal {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  border-radius: var(--radius-lg);
+  max-width: 540px;
+  width: 100%;
+  margin: auto;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(100,70,30,0.15);
+}
+
+.order-modal-overlay.open .order-modal { transform: translateY(0); }
+
+.order-header {
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: 1px solid var(--dark-4);
+}
+
+.order-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--white);
+}
+
+.order-body { padding: 2rem 2.5rem; }
+
+.order-items { margin-bottom: 2rem; }
+
+.order-item-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--dark-3);
+}
+
+.order-item-img {
+  width: 56px; height: 56px;
+  background: var(--dark-3);
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.order-item-img img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  padding: 0.4rem;
+}
+
+.order-item-name {
+  flex: 1;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.order-item-vol {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.order-item-qty-price {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.order-subtotal {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+.form-group { margin-bottom: 1.4rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.form-hint {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: var(--dark-3);
+  border: 1px solid var(--dark-4);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--transition);
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-textarea:focus { border-color: var(--gold); }
+
+.form-input::placeholder,
+.form-textarea::placeholder { color: var(--text-dim); }
+
+.form-textarea { min-height: 100px; }
+
+.delivery-title {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+.delivery-note {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.delivery-note a { color: var(--gold); }
+
+.delivery-options { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+
+.delivery-option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--dark-3);
+  border: 1px solid var(--dark-4);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.delivery-option:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(168,124,62,0.06);
+}
+
+.delivery-option input[type="radio"] {
+  accent-color: var(--gold);
+}
+
+.delivery-option-name {
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.delivery-option-price {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+
+.promo-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.promo-row .form-input { margin-bottom: 0; }
+
+.order-totals {
+  background: var(--dark-3);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.total-row.final {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--white);
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--dark-4);
+  margin-top: 0.5rem;
+}
+
+.total-row.final span:last-child { color: var(--gold); }
+
+.about-section {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.about-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-text .section-desc {
+  max-width: none;
+}
+
+.about-features {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-feature {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  width: 36px; height: 36px;
+  background: rgba(168,124,62,0.1);
+  border: 1px solid rgba(168,124,62,0.25);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-content {}
+
+.feature-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.feature-desc {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.about-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.about-img-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--dark-4);
+}
+
+.about-img-wrap img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.about-img-wrap:hover img { transform: scale(1.05); }
+
+.about-quality {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.quality-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.quality-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.quality-item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.quality-check { color: var(--gold); font-size: 0.85rem; flex-shrink: 0; }
+
+.delivery-section {
+  background: var(--dark);
+  position: relative;
+}
+
+.delivery-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.delivery-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.delivery-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.delivery-card {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.delivery-card-icon {
+  width: 52px; height: 52px;
+  background: rgba(168,124,62,0.1);
+  border: 1px solid rgba(168,124,62,0.2);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.delivery-card-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.delivery-card-price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.delivery-card-note {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.delivery-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.delivery-info-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.delivery-info-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.delivery-info-text strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.delivery-info-text span {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.delivery-info-text a { color: var(--gold); }
+
+.contact-section {
+  background: var(--black);
+  position: relative;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.contact-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.contact-info { }
+
+.contact-details {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-detail {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.contact-detail-icon {
+  font-size: 1rem;
+  width: 24px;
+  color: var(--gold);
+}
+
+.contact-detail a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.contact-detail a:hover { color: var(--gold); }
+
+.contact-social {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.social-link {
+  width: 40px; height: 40px;
+  border: 1px solid var(--dark-4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(168,124,62,0.1);
+}
+
+.contact-form .form-group { margin-bottom: 1.2rem; }
+
+footer {
+  background: var(--dark-3);
+  border-top: 1px solid var(--dark-4);
+  padding: 3rem 2.5rem;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--dark-4);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.footer-tagline {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  margin-top: 0.3rem;
+}
+
+.footer-legal {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  line-height: 2;
+  text-align: center;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom a { color: var(--gold); transition: color var(--transition); }
+.footer-bottom a:hover { color: var(--gold-light); }
+
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(245,240,235,0.97);
+  z-index: 4000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.search-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.search-inner {
+  width: min(640px, 90vw);
+  text-align: center;
+}
+
+.search-heading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 0.8rem;
+  margin-bottom: 3rem;
+}
+
+.search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--white);
+  caret-color: var(--gold);
+}
+
+.search-input::placeholder { color: var(--text-dim); }
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(180,160,130,0.5);
+  z-index: 5000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 0; right: 0;
+  left: auto;
+  width: min(320px, 82vw);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--dark-2);
+  border-left: 1px solid var(--dark-4);
+  border-right: none;
+  padding: 2rem 1.5rem;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: -8px 0 40px rgba(100,70,30,0.12);
+}
+
+.mobile-menu-overlay.open .mobile-menu {
+  transform: translateX(0);
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.mobile-menu-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mobile-nav a {
+  display: block;
+  padding: 1rem 0;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--dark-3);
+  transition: color var(--transition);
+}
+
+.mobile-nav a:hover { color: var(--gold); }
+
+.text-gold { color: var(--gold); }
+.text-center { text-align: center; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.dark-theme {
+  --gold:        #c9a96e;
+  --gold-light:  #e8d5b0;
+  --gold-dark:   #9a7740;
+  --black:       #080808;
+  --dark:        #0f0f0f;
+  --dark-2:      #161616;
+  --dark-3:      #1e1e1e;
+  --dark-4:      #2a2a2a;
+  --text:        #e8e0d4;
+  --text-muted:  #8a8278;
+  --text-dim:    #5a5450;
+  --white:       #f5f0eb;
+  --red:         #c0392b;
+  --shadow: 0 8px 40px rgba(0,0,0,0.6);
+  --shadow-gold: 0 0 30px rgba(201,169,110,0.15);
+}
+
+body.dark-theme .site-header {
+  background: rgba(8,8,8,0.9);
+  border-bottom-color: rgba(201,169,110,0.12);
+}
+body.dark-theme .site-header.scrolled {
+  border-bottom-color: rgba(201,169,110,0.25);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+body.dark-theme .cart-btn  { border-color: rgba(201,169,110,0.25); }
+body.dark-theme .cart-btn:hover { background: rgba(201,169,110,0.08); border-color: var(--gold); }
+body.dark-theme .filter-chip { background: none; }
+body.dark-theme .filter-chip:hover, body.dark-theme .filter-chip.active { background: rgba(201,169,110,0.06); }
+body.dark-theme .product-quick-add { background: rgba(8,8,8,0.9); }
+body.dark-theme .icon-btn { background: none; }
+body.dark-theme .modal-overlay { background: rgba(0,0,0,0.85); }
+body.dark-theme .modal { box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+body.dark-theme .cart-overlay { background: rgba(0,0,0,0.7); }
+body.dark-theme .cart-drawer { box-shadow: -8px 0 40px rgba(0,0,0,0.4); }
+body.dark-theme .mobile-menu-overlay { background: rgba(0,0,0,0.7); }
+body.dark-theme .mobile-menu { box-shadow: -8px 0 40px rgba(0,0,0,0.4); }
+body.dark-theme .search-overlay { background: rgba(8,8,8,0.96); }
+body.dark-theme .similar-card:hover { box-shadow: none; }
+body.dark-theme footer { background: var(--dark); }
+body.dark-theme .sort-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a8278'/%3E%3C/svg%3E");
+}
+
+body {
+  transition:
+    background-color 0.45s cubic-bezier(0.4,0,0.2,1),
+    color 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+
+body *,
+body *::before,
+body *::after {
+  transition-property: background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.4,0,0.2,1);
+}
+
+body .btn,
+body .product-card,
+body .similar-card,
+body .about-img-wrap img,
+body .delivery-option,
+body .filter-chip {
+  transition-property: background-color, border-color, color, box-shadow,
+                       transform, opacity;
+  transition-duration: 0.35s;
+}
+
+body .hero-content,
+body .hero-logo-svg,
+body .scroll-line,
+body .fade-in {
+  transition-property: background-color, border-color, color,
+                       opacity, transform;
+}
+
+.theme-reveal {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  transform: scale(0);
+}
+.theme-reveal.light-reveal { background: radial-gradient(circle, rgba(245,240,235,0.6) 0%, transparent 70%); }
+.theme-reveal.dark-reveal  { background: radial-gradient(circle, rgba(8,8,8,0.55) 0%, transparent 70%); }
+.theme-reveal.expanding    { animation: circReveal 0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+@keyframes circReveal {
+  from { transform: scale(0); opacity: 0.8; }
+  to   { transform: scale(4); opacity: 0; }
+}
+
+.theme-btn {
+  background: none;
+  border: 1px solid rgba(168,124,62,0.3);
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.theme-btn:hover { border-color: var(--gold); color: var(--gold); }
+body.dark-theme .theme-btn { border-color: rgba(201,169,110,0.25); }
+.theme-btn .icon-sun, .theme-btn .icon-moon { transition: opacity 0.3s, transform 0.3s; }
+.theme-btn .icon-moon { position: absolute; opacity: 0; transform: rotate(30deg) scale(0.7); }
+body.dark-theme .theme-btn .icon-sun  { opacity: 0; transform: rotate(-30deg) scale(0.7); }
+body.dark-theme .theme-btn .icon-moon { opacity: 1; transform: none; }
+
+@media (max-width: 1200px) {
+  .catalog-container { padding: 0 1.5rem; }
+  .about-grid, .delivery-grid, .contact-grid { gap: 4rem; }
+}
+
+@media (max-width: 1024px) {
+  .catalog-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .about-grid, .delivery-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .modal-inner { grid-template-columns: 1fr; }
+  .modal-image-side { min-height: 260px; padding: 2.5rem; }
+  .modal-info { padding: 2.5rem 2rem; }
+  .similar-grid { grid-template-columns: repeat(3, 1fr); }
+  .about-grid { max-width: 700px; margin: 0 auto; }
+  .hero-logo-svg { width: clamp(90px, 15vw, 130px); }
+}
+
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+  section { padding: 4.5rem 1.25rem; }
+
+  .nav-links { display: none; }
+  .site-header { padding: 0 1.2rem; height: 64px; }
+  .site-header.scrolled { height: 56px; }
+  .logo { font-size: 1.35rem; letter-spacing: 0.25em; }
+
+  .hero-logo-svg { width: clamp(80px, 22vw, 120px); }
+  .hero-title-en { font-size: clamp(2rem, 9vw, 4rem); letter-spacing: 0.08em; }
+  .hero-eyebrow { font-size: 0.62rem; }
+  .hero-subtitle { font-size: 0.8rem; max-width: 320px; }
+  .hero-cta-group { gap: 0.8rem; }
+  .hero-social { gap: 1rem; bottom: 1.8rem; }
+  .hero-social::before, .hero-social::after { width: 28px; }
+  .scroll-indicator { right: 1.2rem; }
+
+  .catalog-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+  .filter-bar { gap: 0.35rem; }
+  .filter-chip { padding: 0.38rem 0.85rem; font-size: 0.65rem; }
+
+  .product-info { padding: 0.9rem 1rem 1rem; }
+  .product-name { font-size: 0.9rem; }
+  .product-price { font-size: 1.1rem; }
+
+  .modal { border-radius: var(--radius); }
+  .modal-inner { grid-template-columns: 1fr; }
+  .modal-image-side { min-height: 220px; padding: 2rem; }
+  .modal-info { padding: 2rem 1.5rem; }
+  .modal-title { font-size: 1.5rem; }
+  .modal-price { font-size: 1.8rem; }
+  .similar-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+  .similar-section { padding: 2rem 1.5rem; }
+
+  .cart-drawer { width: min(400px, 100vw); }
+  .cart-header { padding: 1.4rem 1.5rem; }
+  .cart-items  { padding: 1.2rem 1.5rem; }
+  .cart-footer { padding: 1.4rem 1.5rem; }
+
+  .order-body { padding: 1.5rem; }
+  .order-header { padding: 1.5rem; }
+
+  .about-images { grid-template-columns: 1fr 1fr; }
+  .about-quality { padding: 1.5rem; }
+
+  .delivery-card { padding: 1.2rem 1.4rem; gap: 1rem; }
+  .delivery-card-icon { width: 42px; height: 42px; font-size: 1.1rem; }
+
+  .footer-top { grid-template-columns: 1fr; gap: 1.2rem; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  footer { padding: 2.5rem 1.25rem; }
+
+  .section-title { font-size: clamp(1.9rem, 7vw, 3rem); }
+}
+
+@media (max-width: 540px) {
+  html { font-size: 14px; }
+  section { padding: 4rem 1rem; }
+
+  .site-header { padding: 0 1rem; height: 58px; }
+  .site-header.scrolled { height: 52px; }
+  .logo { font-size: 1.2rem; letter-spacing: 0.2em; }
+  .header-right { gap: 0.8rem; }
+  .search-btn svg { width: 15px; height: 15px; }
+  .cart-btn { width: 36px; height: 36px; }
+  .cart-btn svg { width: 15px; height: 15px; }
+
+  .hero-content { padding: 0 1rem; }
+  .hero-logo-svg { width: clamp(72px, 26vw, 100px); }
+  .hero-logo-wrap { margin-bottom: 0.8rem; }
+  .hero-title-en { font-size: clamp(1.7rem, 10vw, 3rem); letter-spacing: 0.06em; margin-bottom: 1.5rem; }
+  .hero-eyebrow { font-size: 0.58rem; letter-spacing: 0.25em; margin-bottom: 1.2rem; }
+  .hero-subtitle { font-size: 0.75rem; max-width: 280px; margin-bottom: 2.5rem; }
+  .hero-cta-group { flex-direction: column; align-items: center; width: 100%; gap: 0.7rem; }
+  .hero-cta-group .btn { width: 100%; max-width: 280px; justify-content: center; }
+  .hero-social { display: none; }
+  .scroll-indicator { display: none; }
+
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+  .product-image { aspect-ratio: 2/3; }
+  .product-info { padding: 0.75rem 0.85rem 0.85rem; }
+  .product-brand { font-size: 0.56rem; }
+  .product-name { font-size: 0.82rem; }
+  .product-desc { display: none; }
+  .product-price { font-size: 1rem; }
+  .icon-btn { width: 28px; height: 28px; }
+  .filter-bar { gap: 0.3rem; }
+  .filter-chip { padding: 0.3rem 0.7rem; font-size: 0.6rem; }
+  .sidebar { display: none; }
+
+  .modal-overlay { padding: 0; align-items: flex-end; }
+  .modal {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    max-height: 95vh;
+    overflow-y: auto;
+  }
+  .modal-inner { grid-template-columns: 1fr; }
+  .modal-image-side { min-height: 180px; padding: 1.5rem; }
+  .modal-image-side img { max-height: 220px; }
+  .modal-info { padding: 1.5rem; max-height: none; }
+  .modal-title { font-size: 1.3rem; }
+  .modal-price { font-size: 1.6rem; margin-bottom: 1.2rem; }
+  .add-to-cart-btn { width: 100%; justify-content: center; padding: 0.9rem 1.5rem; }
+  .similar-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+  .similar-section { padding: 1.5rem; }
+
+  .cart-drawer { width: 100vw; }
+  .cart-header { padding: 1.2rem 1rem; }
+  .cart-items { padding: 1rem; }
+  .cart-footer { padding: 1.2rem 1rem; }
+  .cart-item { grid-template-columns: 68px 1fr auto; gap: 0.7rem; }
+  .cart-item-img { width: 68px; height: 68px; }
+  .cart-item-name { font-size: 0.76rem; }
+
+  .order-modal-overlay { padding: 0; align-items: flex-end; }
+  .order-modal {
+    max-width: 100%;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    max-height: 96vh;
+  }
+  .order-header { padding: 1.2rem 1.2rem 1rem; }
+  .order-body { padding: 1rem 1.2rem 2rem; }
+  .order-title { font-size: 1.3rem; }
+
+  .about-images { grid-template-columns: 1fr; }
+  .about-img-wrap:first-child { grid-column: span 1; }
+  .about-features { gap: 0.8rem; }
+
+  .delivery-card { padding: 1rem 1.2rem; gap: 0.8rem; }
+  .delivery-card-name { font-size: 0.95rem; }
+  .delivery-card-price { font-size: 1.2rem; }
+
+  .contact-grid { gap: 2rem; }
+
+  .footer-legal { font-size: 0.62rem; line-height: 1.9; }
+  footer { padding: 2rem 1rem; }
+
+  .search-input { font-size: 1.4rem; }
+  .search-inner { padding: 0 1rem; }
+
+  .mobile-menu { width: min(280px, 85vw); padding: 1.5rem 1.2rem; }
+
+  .load-more-wrap { margin-top: 2.5rem; }
+  .load-more-wrap .btn { width: 100%; max-width: 280px; justify-content: center; }
+}
+
+@media (max-width: 380px) {
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .product-info { padding: 0.6rem 0.7rem 0.7rem; }
+  .hero-title-en { font-size: clamp(1.5rem, 11vw, 2.6rem); }
+  .logo { font-size: 1.1rem; letter-spacing: 0.15em; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: 100svh; }
+  .hero-logo-svg { width: 60px; }
+  .hero-title-en { font-size: clamp(1.4rem, 7vw, 2.5rem); margin-bottom: 1rem; }
+  .hero-eyebrow { margin-bottom: 0.8rem; }
+  .hero-subtitle { margin-bottom: 1.5rem; font-size: 0.72rem; }
+  .hero-cta-group { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .hero-cta-group .btn { width: auto; max-width: none; }
+  .hero-social, .scroll-indicator { display: none; }
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .cart-footer, .order-body { padding-bottom: calc(1.8rem + env(safe-area-inset-bottom)); }
+  footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+}
+
+.header-right .menu-btn { display: none; }
+@media (max-width: 768px) {
+  .header-right .menu-btn { display: flex; }
+  .header-right { gap: 0.7rem; }
+}
+@media (max-width: 540px) {
+  .header-right { gap: 0.5rem; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .nav-links a, .cart-btn, .search-btn, .theme-btn, .menu-btn,
+  .qty-btn, .remove-btn, .filter-chip, .sidebar-link { min-height: 44px; min-width: 44px; }
+  .qty-btn { width: 32px; height: 32px; }
+  .icon-btn { width: 40px; height: 40px; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .product-card:hover { transform: none; box-shadow: none; }
+  .product-card:active { transform: translateY(-2px); }
+  .product-quick-add { transform: none; opacity: 0; transition: opacity 0.2s; }
+  .product-card:active .product-quick-add { opacity: 1; }
+  .btn:hover { transform: none; }
+  .btn:active { transform: translateY(-1px); }
+  .similar-card:hover { transform: none; }
+  .similar-card:active { transform: translateY(-2px); }
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  ::-webkit-scrollbar { width: 4px; }
+}
+
+@media print {
+  .site-header, .hero-social, .scroll-indicator,
+  .cart-overlay, .modal-overlay, .search-overlay,
+  .mobile-menu-overlay, .theme-btn, #menuBtn,
+  .load-more-wrap, .hero-cta-group { display: none !important; }
+  body { background: #fff; color: #000; }
+  section { padding: 2rem 1rem; }
+}
+
+
+.modal-description h3{color:var(--gold);margin:1.5rem 0 .8rem}.modal-description ul{margin:1rem 0;padding-left:1.5rem}.modal-description li{margin-bottom:.5rem}.help-form{margin-top:2rem}.help-form input{width:100%;margin-bottom:1rem;padding:1rem;background:var(--dark-3);border:1px solid var(--dark-4);color:var(--text);border-radius:var(--radius)}.help-form button{width:100%}
+
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+
+  <div class="header-left">
+    <button class="theme-btn" id="themeBtn" aria-label="Переключить тему">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="header-center">
+    <a href="#hero" class="logo">Aro<span>magic</span>.pro</a>
+    <nav class="nav-links" aria-label="Главное меню">
+      <a href="#catalog">Ароматы</a>
+      <a href="#about">О нас</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+
+  <div class="header-right">
+    <button class="search-btn" id="searchBtn" aria-label="Поиск">
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="7" cy="7" r="5.5"/>
+        <line x1="11.5" y1="11.5" x2="16" y2="16"/>
+      </svg>
+    </button>
+    <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 1h2.5l1.7 8.5h8.3l1.5-5.5H5"/>
+        <circle cx="7.5" cy="14.5" r="1"/>
+        <circle cx="12.5" cy="14.5" r="1"/>
+      </svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="0" y1="1" x2="20" y2="1"/>
+        <line x1="0" y1="7" x2="14" y2="7"/>
+        <line x1="0" y1="13" x2="20" y2="13"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <div class="mobile-menu">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-logo">Aromagic</span>
+      <button class="menu-btn" id="menuCloseBtn" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="1" y1="1" x2="15" y2="15"/><line x1="15" y1="1" x2="1" y2="15"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#" onclick="openInfoModal('information')">Информация</a>
+      <a href="#" onclick="openInfoModal('delivery')">Доставка</a>
+      <a href="#" onclick="openInfoModal('help')">Помощь</a>
+      <a href="#" onclick="openInfoModal('returns')">Порядок возврата и обмена</a>
+    </nav>
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--dark-4);">
+      <button class="theme-btn" id="themeBtnMobile" aria-label="Переключить тему"
+        style="width:100%;border-radius:var(--radius);padding:0.8rem;gap:0.7rem;font-family:var(--font-body);font-size:0.72rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position:static;transform:none;">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <span id="themeLabelMobile">Тёмная тема</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-inner">
+    <p class="search-heading">Поиск аромата</p>
+    <div class="search-input-wrap">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="color:var(--gold);flex-shrink:0">
+        <circle cx="8.5" cy="8.5" r="6.5"/><line x1="13.5" y1="13.5" x2="19" y2="19"/>
+      </svg>
+      <input class="search-input" id="searchInput" type="text" placeholder="Введите название аромата или бренд…" autocomplete="off" />
+    </div>
+    <p style="font-size:0.72rem;color:var(--text-dim);letter-spacing:0.15em">Нажмите ESC для закрытия</p>
+  </div>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Масляная парфюмерия</p>
+
+    <div class="hero-logo-wrap">
+      <img
+        class="hero-logo-svg"
+        src="images/logo/logo.png"
+        alt="Aromagic.Pro логотип"
+      />
+    </div>
+
+    <h1 class="hero-title-en">Aromagic<em>.Pro</em></h1>
+    <p class="hero-subtitle">Найдите свой идеальный аромат. Коллекции для мужчин, женщин и unisex — по мотивам лучших нишевых брендов мира.</p>
+    <div class="hero-cta-group">
+      <a href="#catalog" class="btn btn-gold">Смотреть коллекцию</a>
+      <a href="#about" class="btn btn-outline">Узнать о нас</a>
+    </div>
+  </div>
+
+  <div class="hero-social">
+    <a href="#" aria-label="TikTok">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.02a8.16 8.16 0 004.77 1.52V7.1a4.85 4.85 0 01-1-.41z"/>
+      </svg>
+    </a>
+    <a href="#" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+      </svg>
+    </a>
+    <a href="#" aria-label="Telegram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<section class="catalog-section" id="catalog">
+  <div class="catalog-container">
+    <div class="catalog-header fade-in">
+      <div>
+        <p class="section-label">Коллекция</p>
+        <h2 class="section-title">Все <em>ароматы</em></h2>
+        <div class="divider"></div>
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="price-desc">Цена: по убыванию</option>
+        <option value="price-asc">Цена: по возрастанию</option>
+        <option value="name-asc">По названию А–Я</option>
+        <option value="name-desc">По названию Я–А</option>
+      </select>
+    </div>
+
+    <div class="filter-bar fade-in">
+      <span class="filter-label">Пол:</span>
+      <button class="filter-chip active" data-filter="all">Все</button>
+      <button class="filter-chip" data-filter="male">Мужские</button>
+      <button class="filter-chip" data-filter="female">Женские</button>
+      <button class="filter-chip" data-filter="unisex">Unisex</button>
+    </div>
+
+    <div class="catalog-layout">
+      <aside class="sidebar fade-in">
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Категория</h3>
+          <span class="sidebar-link active" onclick="filterAll()">Все ароматы</span>
+          <span class="sidebar-link" onclick="filterGender('male')">Мужские</span>
+          <span class="sidebar-link" onclick="filterGender('female')">Женские</span>
+          <span class="sidebar-link" onclick="filterGender('unisex')">Unisex</span>
+        </div>
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Бренд</h3>
+          <span class="sidebar-link" onclick="filterBrand('Clive Christian')">Clive Christian</span>
+          <span class="sidebar-link" onclick="filterBrand('Roja Parfums')">Roja Parfums</span>
+          <span class="sidebar-link" onclick="filterBrand('Initio')">Initio</span>
+          <span class="sidebar-link" onclick="filterBrand('Louis Vuitton')">Louis Vuitton</span>
+          <span class="sidebar-link" onclick="filterBrand('Amouage')">Amouage</span>
+          <span class="sidebar-link" onclick="filterBrand('Lattafa')">Lattafa</span>
+          <span class="sidebar-link" onclick="filterBrand('Escentric Molecules')">Escentric Molecules</span>
+          <span class="sidebar-link" onclick="filterBrand('Marc-Antoine Barrois')">Marc-Antoine Barrois</span>
+          <span class="sidebar-link" onclick="filterBrand('Jean Paul Gaultier')">Jean Paul Gaultier</span>
+          <span class="sidebar-link" onclick="filterBrand('Orto Parisi')">Orto Parisi</span>
+          <span class="sidebar-link" id="showAllBrandsBtn" onclick="showAllBrands()" style="color:var(--gold);font-size:0.7rem;letter-spacing:0.1em;margin-top:0.5rem;">Показать все…</span>
+        </div>
+      </aside>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div class="load-more-wrap fade-in">
+      <button class="btn btn-outline" id="loadMoreBtn" onclick="loadMore()">Загрузить ещё</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+  <div class="modal" id="modalInner">
+    <div class="modal-inner">
+      <div class="modal-image-side">
+        <span class="modal-back" onclick="closeModal()">
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="6,1 1,5 6,9"/><line x1="1" y1="5" x2="13" y2="5"/></svg>
+          Назад к ароматам
+        </span>
+        <img id="modalImg" src="" alt="" style="max-height:380px;object-fit:contain;" />
+        <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-info">
+        <p class="modal-brand" id="modalBrand"></p>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+
+        <div class="volume-label">Объём флакона</div>
+        <select class="volume-select" id="modalVolume">
+          <option value="10ml">10 мл</option>
+          <option value="30ml">30 мл</option>
+          <option value="50ml">50 мл</option>
+        </select>
+
+        <button class="add-to-cart-btn" onclick="addToCartFromModal()">
+          <svg width="16" height="16" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 1h2.5l1.7 8.5h8.3l1.5-5.5H5"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="12.5" cy="14.5" r="1"/>
+          </svg>
+          Добавить в корзину
+        </button>
+
+        <div class="notes-section" id="modalNotes"></div>
+        <p class="modal-description" id="modalDesc"></p>
+      </div>
+    </div>
+
+    <div class="similar-section">
+      <h3 class="similar-title">С этим ароматом также выбирают</h3>
+      <div class="similar-grid" id="similarGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart(event)">
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <h2 class="cart-title">Ваша корзина</h2>
+      <button class="menu-btn" onclick="closeCart()" aria-label="Закрыть корзину">
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="1" y1="1" x2="15" y2="15"/><line x1="15" y1="1" x2="1" y2="15"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p style="color:var(--text-dim);font-size:0.82rem;text-align:center;margin-top:3rem;">Корзина пуста</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Сумма заказа</span>
+        <span id="cartSubtotal">0 р.</span>
+      </div>
+      <div class="cart-summary-row" id="deliveryRow">
+        <span>Доставка</span>
+        <span id="cartDelivery">—</span>
+      </div>
+      <div class="cart-total-row">
+        <span class="cart-total-label">Итого</span>
+        <span class="cart-total-price" id="cartTotal">0 р.</span>
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="openOrderModal()">Оформить заказ</button>
+      <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:0.7rem;" onclick="closeCart()">Продолжить покупки</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay order-modal-overlay" id="orderModalOverlay" onclick="closeOrderModal(event)">
+  <div class="order-modal">
+    <div class="order-header">
+      <h2 class="order-title">Оформление заказа</h2>
+    </div>
+    <div class="order-body">
+      <div class="order-items" id="orderItems"></div>
+
+      <div class="form-group">
+        <label class="form-label">Ваше ФИО</label>
+        <p class="form-hint">( Иванов Иван Иванович ) — без сокращений</p>
+        <input class="form-input" type="text" placeholder="Иванов Иван Иванович" id="orderName" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Ваш адрес</label>
+        <p class="form-hint">Область, город, улица, дом, квартира, индекс. При Европочте — номер отделения.</p>
+        <textarea class="form-textarea" id="orderAddress" placeholder="Если мало времени — просто напишите имя и номер телефона. Наш менеджер свяжется и уточнит детали."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Ваш номер телефона</label>
+        <input class="form-input" type="tel" placeholder="+375 (XX) XXX-XX-XX" id="orderPhone" />
+      </div>
+
+      <div class="delivery-title">Способ доставки</div>
+      <div class="delivery-note">
+        Бесплатная доставка при заказе от <a href="#">110 BYN</a> без применения промокодов и акций.
+      </div>
+      <div class="delivery-options" id="deliveryOptions">
+        <label class="delivery-option">
+          <input type="radio" name="delivery" value="belpost" checked />
+          <span class="delivery-option-name">📮 Белпочта</span>
+          <span class="delivery-option-price">5.50 BYN</span>
+        </label>
+        <label class="delivery-option">
+          <input type="radio" name="delivery" value="europost" />
+          <span class="delivery-option-name">📦 Европочта</span>
+          <span class="delivery-option-price">6.34 BYN + налог</span>
+        </label>
+      </div>
+
+      <div class="promo-row">
+        <input class="form-input" type="text" placeholder="Введите промокод" id="promoInput" />
+        <button class="btn btn-outline" style="white-space:nowrap;" onclick="applyPromo()">Применить</button>
+      </div>
+
+      <div class="order-totals">
+        <div class="total-row"><span>Сумма</span><span id="orderSubtotal">—</span></div>
+        <div class="total-row"><span>Доставка</span><span id="orderDelivery">—</span></div>
+        <div class="total-row final"><span>Итоговая сумма</span><span id="orderTotal">—</span></div>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%;justify-content:center;font-size:0.75rem;" onclick="submitOrder()">Подтвердить заказ</button>
+      <p style="font-size:0.68rem;color:var(--text-dim);text-align:center;margin-top:1rem;">Нажимая кнопку, вы соглашаетесь с <a href="#" style="color:var(--gold)">политикой конфиденциальности</a></p>
+    </div>
+  </div>
+</div>
+
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p class="section-label">О нас</p>
+      <h2 class="section-title">Искусство <em>смешивания</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Мы создаём масляные духи, используя только качественные масла. Разливаем составляющее в собственные флаконы различного объёма.</p>
+      <p class="section-desc" style="margin-top:1rem;">Вся продукция проходит декларацию соответствия ЕАС и сертификацию Госстандарта Республики Беларусь.</p>
+
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-content">
+            <p class="feature-name">Гарантированное качество</p>
+            <p class="feature-desc">Продукция сертифицирована и проходит строгий контроль</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">✦</div>
+          <div class="feature-content">
+            <p class="feature-name">Без лишних добавок</p>
+            <p class="feature-desc">Только чистый и насыщенный аромат без примесей</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">◈</div>
+          <div class="feature-content">
+            <p class="feature-name">Высокая стойкость</p>
+            <p class="feature-desc">От 6 часов на коже и до 1 недели на одежде. Концентрация 50%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <div class="about-images">
+        <div class="about-img-wrap" style="grid-column:span 2;">
+          <img src="Images/bottles/about_01.jpg" alt="Парфюмерные масла" style="height:240px;" />
+        </div>
+        <div class="about-img-wrap">
+          <img src="Images/bottles/about_02.jpg" alt="Флаконы" />
+        </div>
+        <div class="about-img-wrap">
+          <img src="Images/bottles/about_03.jpg" alt="Производство" />
+        </div>
+      </div>
+
+      <div class="about-quality">
+        <h3 class="quality-title">Наши масла</h3>
+        <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;line-height:1.6;">Предлагаем только оригинальную масляную парфюмерию от ведущих мировых производителей — LUZI, MANE, International Flavors & Fragrances, Givaudan и Seluz.</p>
+        <ul class="quality-list">
+          <li class="quality-item">
+            <span class="quality-check">◆</span>
+            <span>Масляная парфюмерия содержит до 50% ароматических веществ — в разы больше, чем туалетная или парфюмерная вода</span>
+          </li>
+          <li class="quality-item">
+            <span class="quality-check">◆</span>
+            <span>Ароматы могут отличаться от оригинала — масляная отдушка звучит ярче и глубже</span>
+          </li>
+          <li class="quality-item">
+            <span class="quality-check">◆</span>
+            <span>В ассортименте — мужские, женские и унисекс-ароматы различного объёма</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="delivery-section" id="delivery">
+  <div class="delivery-grid">
+    <div class="fade-in">
+      <p class="section-label">Доставка</p>
+      <h2 class="section-title">Стоимость <em>пересылки</em></h2>
+      <div class="divider"></div>
+
+      <div class="delivery-cards">
+        <div class="delivery-card">
+          <div class="delivery-card-icon">📮</div>
+          <div>
+            <p class="delivery-card-name">Белпочта</p>
+            <p class="delivery-card-price">5.50 BYN</p>
+          </div>
+        </div>
+        <div class="delivery-card">
+          <div class="delivery-card-icon">📦</div>
+          <div>
+            <p class="delivery-card-name">Европочта</p>
+            <p class="delivery-card-price">6.34 BYN</p>
+            <p class="delivery-card-note">+ налог за перевод</p>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:0.75rem;color:var(--text-dim);border:1px solid rgba(168,124,62,0.25);border-radius:4px;padding:1rem 1.2rem;background:rgba(168,124,62,0.04);">
+        🎁 <strong style="color:var(--text);">Бесплатная доставка</strong> при заказе от <strong style="color:var(--gold);">100 BYN</strong>
+      </p>
+    </div>
+
+    <div class="delivery-info-list fade-in">
+      <div class="delivery-info-item">
+        <span class="delivery-info-icon">⏱</span>
+        <div class="delivery-info-text">
+          <strong>Срок доставки</strong>
+          <span>2–4 рабочих дня с момента отправки</span>
+        </div>
+      </div>
+      <div class="delivery-info-item">
+        <span class="delivery-info-icon">🎁</span>
+        <div class="delivery-info-text">
+          <strong>Подарки к заказу</strong>
+          <span>При заказе 2 ароматов — пробник ещё одного аромата в подарок.<br/>При заказе 4 ароматов — 2 пробника и так далее.</span>
+        </div>
+      </div>
+      <div class="delivery-info-item">
+        <span class="delivery-info-icon">📍</span>
+        <div class="delivery-info-text">
+          <strong>Наш адрес</strong>
+          <span>Минская обл., г. Дзержинск, ул. Шарко д8/2</span>
+        </div>
+      </div>
+      <div class="delivery-info-item">
+        <span class="delivery-info-icon">⏰</span>
+        <div class="delivery-info-text">
+          <strong>Время работы</strong>
+          <span>Пн–Сб: 10:00 — 19:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <p class="section-label">Контакты</p>
+      <h2 class="section-title">Свяжитесь <em>с нами</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Есть вопрос или нужна помощь? Свяжитесь с нашей командой. Мы будем рады помочь вам найти идеальный аромат для вашего стиля.</p>
+
+      <div class="contact-details">
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📞</span>
+          <a href="tel:+375297717504">+375 (29) 771 75 04</a>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">✉</span>
+          <a href="mailto:aromagic.pro@gmail.com">aromagic.pro@gmail.com</a>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📍</span>
+          <a href="#">Минская обл., г. Дзержинск, ул. Шарко д8/2</a>
+        </div>
+      </div>
+
+      <div class="contact-social">
+        <a href="#" class="social-link" aria-label="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.02a8.16 8.16 0 004.77 1.52V7.1a4.85 4.85 0 01-1-.41z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form fade-in">
+      <div class="form-group">
+        <label class="form-label">Ваше полное имя</label>
+        <input class="form-input" type="text" placeholder="Иванов Иван" id="contactName" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ваш номер</label>
+        <input class="form-input" type="tel" placeholder="+375 (XX) XXX-XX-XX" id="contactPhone" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Сообщение</label>
+        <textarea class="form-textarea" placeholder="Ваш вопрос или пожелание…" id="contactMessage"></textarea>
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="submitContact()">Связаться</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="footer-logo">Aromagic.Pro</p>
+        <p class="footer-tagline">Ароматы вдохновения · © 2026</p>
+      </div>
+      <div style="display:flex;gap:0.8rem;">
+        <a href="#" class="social-link" aria-label="TikTok">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.02a8.16 8.16 0 004.77 1.52V7.1a4.85 4.85 0 01-1-.41z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Telegram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-legal" style="margin-bottom:2rem;">
+      <p>ИП Малявский А.А. · УНП 691648776</p>
+      <p>Минская обл., г. Дзержинск, ул. Шарко д8/2</p>
+      <p>Р/С BY66ALFA30132F94630010270000 · ЗАО «Альфа-Банк» · БИК ALFABY2X</p>
+      <p style="margin-top:0.5rem;">Интернет-магазин зарегистрирован 21.02.2025 · Рег. №742868</p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Телефон: <a href="tel:+375297717504">+375 (29) 771 75 04</a> · Email: <a href="mailto:aromagic.pro@gmail.com">aromagic.pro@gmail.com</a></span>
+      <span><a href="#">Политика конфиденциальности</a> · <a href="#">Обработка персональных данных</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+const PRODUCTS = [
+  {
+    id: 1,
+    name: 'По мотивам Clive Christian Blonde Amber',
+    brand: 'Clive Christian',
+    gender: 'male',
+    price: 60,
+    tag: null,
+    inStock: true,
+    shortDesc: 'Роскошный, тёплый и статусный',
+    fullDesc: 'Clive Christian Blonde Amber — это роскошный, тёплый и статусный амбро-пряный аромат с табачно-смолистым характером. Он подойдёт тем, кто любит плотные, богатые и выразительные композиции. Аромат обладает высокой стойкостью и заметным, элегантным шлейфом, лучше всего раскрывается вечером и в прохладное время года.',
+    topNotes: 'ром, олибанум, горький апельсин, кардамон, розовый перец, имбирь, бергамот и грейпфрут',
+    heartNotes: 'сухофрукты, белый табак, сандал, шафран, тубероза, османтус, жасмин и корень ириса',
+    baseNotes: 'бобы тонка, ваниль, мирра, лабданум, пачули, мускус, кедр и ветивер',
+      img: 'Images/bottles/Clive Christian Blonde Amber.png',
+    similar: [2, 5, 6, 7],
+  },
+];
+
+let cart = [];
+let currentFilter = 'all';
+let currentBrandFilter = null;
+let displayCount = 8;
+let currentProductId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+  setupScrollEffects();
+  setupFilterChips();
+  setupSortSelect();
+  setupKeyboard();
+  updateCartUI();
+});
+
+function getFilteredProducts() {
+  let list = [...PRODUCTS];
+  if (currentFilter !== 'all') {
+    list = list.filter(p => p.gender === currentFilter);
+  }
+  if (currentBrandFilter) {
+    list = list.filter(p => p.brand === currentBrandFilter);
+  }
+
+  const sort = document.getElementById('sortSelect')?.value || 'price-desc';
+  list.sort((a, b) => {
+    if (sort === 'price-desc') return b.price - a.price;
+    if (sort === 'price-asc') return a.price - b.price;
+    if (sort === 'name-asc') return a.name.localeCompare(b.name, 'ru');
+    if (sort === 'name-desc') return b.name.localeCompare(a.name, 'ru');
+    return 0;
+  });
+  return list;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const list = getFilteredProducts();
+  const visible = list.slice(0, displayCount);
+
+  grid.innerHTML = visible.map(p => `
+    <article class="product-card" onclick="openProduct(${p.id})">
+      <div class="product-image">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        ${p.tag === 'new' ? '<span class="product-badge badge-new">NEW</span>' : ''}
+        ${!p.inStock ? '<span class="product-badge badge-out">Нет в наличии</span>' : ''}
+        <div class="product-quick-add">
+          <button class="btn btn-gold" style="font-size:0.65rem;padding:0.6rem 1.4rem;"
+            onclick="event.stopPropagation(); addToCart(${p.id})">
+            В корзину
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-brand">${p.brand}</p>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.shortDesc}</p>
+        <div class="product-footer">
+          <span class="product-price">${p.price} <sub>р.</sub></span>
+          <button class="icon-btn" aria-label="Подробнее" onclick="event.stopPropagation(); openProduct(${p.id})">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <line x1="1" y1="6" x2="11" y2="6"/><polyline points="7,2 11,6 7,10"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  const btn = document.getElementById('loadMoreBtn');
+  if (btn) btn.style.display = list.length > displayCount ? 'inline-flex' : 'none';
+}
+
+function loadMore() {
+  displayCount += 4;
+  renderProducts();
+}
+
+function filterAll() {
+  currentFilter = 'all';
+  currentBrandFilter = null;
+  displayCount = 8;
+  updateSidebarLinks();
+  renderProducts();
+}
+
+function filterGender(g) {
+  currentFilter = g;
+  currentBrandFilter = null;
+  displayCount = 8;
+  updateSidebarLinks();
+  renderProducts();
+}
+
+function filterBrand(b) {
+  currentBrandFilter = b;
+  displayCount = 8;
+  renderProducts();
+}
+
+function showAllBrands() {
+  currentBrandFilter = null;
+  renderProducts();
+}
+
+function updateSidebarLinks() {
+  document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+}
+
+function setupFilterChips() {
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      currentFilter = f;
+      currentBrandFilter = null;
+      displayCount = 8;
+      renderProducts();
+    });
+  });
+}
+
+function setupSortSelect() {
+  document.getElementById('sortSelect')?.addEventListener('change', renderProducts);
+}
+
+function openProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  currentProductId = id;
+
+  document.getElementById('modalBrand').textContent = p.brand;
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalPrice').textContent = p.price + ' р.';
+  document.getElementById('modalImg').src = p.img;
+  document.getElementById('modalImg').alt = p.name;
+  document.getElementById('modalDesc').textContent = p.fullDesc;
+
+  document.getElementById('modalNotes').innerHTML = `
+    <div class="note-group">
+      <p class="note-label">Верхние ноты:</p>
+      <p class="note-text">${p.topNotes}</p>
+    </div>
+    <div class="note-group">
+      <p class="note-label">Ноты сердца:</p>
+      <p class="note-text">${p.heartNotes}</p>
+    </div>
+    <div class="note-group">
+      <p class="note-label">Базовые ноты:</p>
+      <p class="note-text">${p.baseNotes}</p>
+    </div>
+  `;
+
+  const simProds = (p.similar || []).map(sid => PRODUCTS.find(x => x.id === sid)).filter(Boolean);
+  document.getElementById('similarGrid').innerHTML = simProds.map(s => `
+    <div class="similar-card" onclick="openProduct(${s.id})">
+      <div class="similar-img"><img src="${s.img}" alt="${s.name}" loading="lazy" /></div>
+      <div class="similar-info">
+        <p class="similar-name">${s.name}</p>
+        ${!s.inStock ? '<p class="out-badge">Нет в наличии</p>' : ''}
+        <p class="similar-price">${s.price} р.</p>
+      </div>
+    </div>
+  `).join('');
+
+  const overlay = document.getElementById('productModal');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(event) {
+  if (event && event.target !== document.getElementById('productModal')) return;
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+  currentProductId = null;
+}
+
+window.closeModal = function(event) {
+  if (event && event.target !== document.getElementById('productModal') && event !== undefined) {
+    if (typeof event === 'object' && event.target) return;
+  }
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+  currentProductId = null;
+};
+
+function addToCart(id, volumeOverride) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p || !p.inStock) return;
+  const volume = volumeOverride || '10ml';
+  const key = `${id}_${volume}`;
+  const existing = cart.find(c => c.key === key);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ key, id, volume, qty: 1, name: p.name, price: p.price, img: p.img });
+  }
+  updateCartUI();
+  showToast('Добавлено в корзину ✓');
+}
+
+function addToCartFromModal() {
+  if (!currentProductId) return;
+  const volume = document.getElementById('modalVolume')?.value || '10ml';
+  addToCart(currentProductId, volume);
+}
+
+function removeFromCart(key) {
+  cart = cart.filter(c => c.key !== key);
+  updateCartUI();
+  renderCartItems();
+}
+
+function changeQty(key, delta) {
+  const item = cart.find(c => c.key === key);
+  if (!item) return;
+  item.qty = Math.max(0, item.qty + delta);
+  if (item.qty === 0) cart = cart.filter(c => c.key !== key);
+  updateCartUI();
+  renderCartItems();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartCount').style.display = count > 0 ? 'flex' : 'none';
+
+  document.getElementById('cartSubtotal').textContent = total + ' р.';
+  document.getElementById('cartTotal').textContent = total + ' р.';
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    el.innerHTML = '<p style="color:var(--text-dim);font-size:0.82rem;text-align:center;margin-top:3rem;">Корзина пуста</p>';
+    return;
+  }
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img"><img src="${item.img}" alt="${item.name}" /></div>
+      <div>
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-meta">Объём: ${item.volume}</p>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty('${item.key}', -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;">
+        <span class="cart-item-price">${item.price * item.qty} р.</span>
+        <button class="remove-btn" onclick="removeFromCart('${item.key}')" aria-label="Удалить">
+          <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('cartBtn').addEventListener('click', openCart);
+
+function openCart() {
+  renderCartItems();
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart(event) {
+  if (event && event.target !== document.getElementById('cartOverlay')) return;
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+window.closeCart = function(event) {
+  if (event && event.target && event.target !== document.getElementById('cartOverlay')) return;
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+};
+
+function openOrderModal() {
+  document.getElementById('cartOverlay').classList.remove('open');
+
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const deliveryCost = 5.5;
+
+  document.getElementById('orderItems').innerHTML = cart.map(item => `
+    <div class="order-item-row">
+      <div class="order-item-img"><img src="${item.img}" alt="${item.name}" /></div>
+      <div class="order-item-name">
+        ${item.name}
+        <p class="order-item-vol">Объём: ${item.volume}</p>
+      </div>
+      <div class="order-item-qty-price">
+        <span style="font-size:0.75rem;color:var(--text-dim);">×${item.qty}</span>
+        ${item.price * item.qty} р.
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('orderSubtotal').textContent = total + ' р.';
+  document.getElementById('orderDelivery').textContent = deliveryCost + ' р.';
+  document.getElementById('orderTotal').textContent = (total + deliveryCost).toFixed(2) + ' р.';
+
+  document.querySelectorAll('[name="delivery"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const d = radio.value === 'europost' ? 6.34 : 5.5;
+      document.getElementById('orderDelivery').textContent = d.toFixed(2) + ' р.';
+      document.getElementById('orderTotal').textContent = (total + d).toFixed(2) + ' р.';
+    });
+  });
+
+  document.getElementById('orderModalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOrderModal(event) {
+  if (event && event.target !== document.getElementById('orderModalOverlay')) return;
+  document.getElementById('orderModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+window.closeOrderModal = function(event) {
+  if (event && event.target && event.target !== document.getElementById('orderModalOverlay')) return;
+  document.getElementById('orderModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+};
+
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  if (code === 'AROMA10') {
+    showToast('Промокод применён: скидка 10% ✓');
+  } else if (code) {
+    showToast('Промокод не найден');
+  }
+}
+
+function submitOrder() {
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  if (!name || !phone) {
+    showToast('Заполните имя и номер телефона');
+    return;
+  }
+  showToast('Заказ оформлен! Мы свяжемся с вами ✓');
+  cart = [];
+  updateCartUI();
+  document.getElementById('orderModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const phone = document.getElementById('contactPhone').value.trim();
+  if (!name || !phone) {
+    showToast('Заполните имя и номер');
+    return;
+  }
+  showToast('Сообщение отправлено! Мы свяжемся с вами ✓');
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactPhone').value = '';
+  document.getElementById('contactMessage').value = '';
+}
+
+function showToast(msg) {
+  const existing = document.getElementById('toast');
+  if (existing) existing.remove();
+
+  const t = document.createElement('div');
+  t.id = 'toast';
+  t.textContent = msg;
+  t.style.cssText = `
+    position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--dark-2); border:1px solid rgba(168,124,62,0.35); color:var(--text);
+    font-family:var(--font-body); font-size:0.8rem; letter-spacing:0.05em;
+    padding:0.8rem 1.6rem; border-radius:4px; z-index:9999;
+    box-shadow:0 8px 30px rgba(100,70,30,0.15);
+    transition:opacity 0.3s, transform 0.3s; opacity:0;
+  `;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => {
+    t.style.opacity = '1';
+    t.style.transform = 'translateX(-50%) translateY(0)';
+  });
+  setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateX(-50%) translateY(20px)';
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+}
+
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('mobileMenuOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+
+document.getElementById('menuCloseBtn').addEventListener('click', closeMobileMenu);
+
+document.getElementById('mobileMenuOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('mobileMenuOverlay')) closeMobileMenu();
+});
+
+function closeMobileMenu() {
+  document.getElementById('mobileMenuOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+window.closeMobileMenu = closeMobileMenu;
+
+document.getElementById('searchBtn').addEventListener('click', () => {
+  document.getElementById('searchOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('searchInput')?.focus(), 100);
+});
+
+document.getElementById('searchOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('searchOverlay')) {
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+function setupKeyboard() {
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open, .cart-overlay.open, .search-overlay.open, .mobile-menu-overlay.open').forEach(el => {
+        el.classList.remove('open');
+      });
+      document.body.style.overflow = '';
+      currentProductId = null;
+    }
+  });
+}
+
+function setupScrollEffects() {
+  const header = document.getElementById('siteHeader');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }, { passive: true });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+(function() {
+  const DARK_KEY = 'aromagic-dark-theme';
+  let isDark = localStorage.getItem(DARK_KEY) === '1';
+
+  function applyTheme(dark, animate, triggerEl) {
+    document.body.classList.toggle('dark-theme', dark);
+    updateThemeLabel(dark);
+
+    if (animate && triggerEl) {
+      const btn = triggerEl;
+      const rect = btn.getBoundingClientRect();
+      const ox = rect.left + rect.width / 2;
+      const oy = rect.top  + rect.height / 2;
+
+      const maxDist = Math.hypot(
+        Math.max(ox, window.innerWidth  - ox),
+        Math.max(oy, window.innerHeight - oy)
+      );
+      const diameter = maxDist * 2.2;
+
+      const reveal = document.createElement('div');
+      reveal.className = 'theme-reveal ' + (dark ? 'dark-reveal' : 'light-reveal');
+      reveal.style.cssText = `
+        width:${diameter}px; height:${diameter}px;
+        top:${oy - diameter/2}px; left:${ox - diameter/2}px;
+        transform-origin: center center;
+      `;
+      document.body.appendChild(reveal);
+
+      requestAnimationFrame(() => reveal.classList.add('expanding'));
+
+      reveal.addEventListener('animationend', () => reveal.remove(), { once: true });
+      setTimeout(() => { if (reveal.parentNode) reveal.remove(); }, 600);
+    }
+  }
+
+  function updateThemeLabel(dark) {
+    const lbl = document.getElementById('themeLabelMobile');
+    if (lbl) lbl.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+  }
+
+  applyTheme(isDark, false, null);
+
+  function toggleTheme(triggerEl) {
+    isDark = !isDark;
+    localStorage.setItem(DARK_KEY, isDark ? '1' : '0');
+    applyTheme(isDark, true, triggerEl);
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', function() {
+    toggleTheme(this);
+  });
+
+  const mobileBtn = document.getElementById('themeBtnMobile');
+  if (mobileBtn) {
+    mobileBtn.addEventListener('click', function() {
+      toggleTheme(document.getElementById('themeBtn'));
+      closeMobileMenu();
+    });
+  }
+
+  window.toggleTheme = toggleTheme;
+})();
+
+window.openProduct = openProduct;
+window.addToCart = addToCart;
+window.addToCartFromModal = addToCartFromModal;
+window.loadMore = loadMore;
+window.filterAll = filterAll;
+window.filterGender = filterGender;
+window.filterBrand = filterBrand;
+window.showAllBrands = showAllBrands;
+window.openOrderModal = openOrderModal;
+window.applyPromo = applyPromo;
+window.submitOrder = submitOrder;
+window.submitContact = submitContact;
+window.changeQty = changeQty;
+window.removeFromCart = removeFromCart;
+
+
+const infoPages={information:{title:"Информация",content:`<h3>О происхождении парфюмерных отдушек и условиях их производства</h3><p><b>1. Характер продукции</b></p><p>Предлагаемые к продаже масляные отдушки не являются оригинальными парфюмерными брендами. Мы предлагаем композиции, выполненные по мотивам известных ароматов.</p><p><b>2. Производство на известных заводах</b></p><p>Производством отдушек занимается семейная швейцарская компания Luzi AG.</p><p><b>3. Технологии и контроль качества</b></p><p>Используются сертифицированные компоненты и стандарты ISO 9001.</p><p><b>4. Юридическое оформление</b></p><p>Названия брендов используются только в описательных целях.</p><p><b>5. Возможные отличия от оригинала</b></p><ul><li>Концентрация компонентов</li><li>Стойкость</li><li>Особенности масляной основы</li></ul><p><b>6. Прозрачность перед покупателем</b></p><p>Мы открыто заявляем, что предлагаем интерпретации известных ароматов.</p>`},delivery:{title:"Доставка",content:`<h3>Доставка/Стоимость пересылок/Акции</h3><p>Доставка осуществляется Белпочтой и Европочтой. Срок доставки — 2–4 рабочих дня.</p><h3>Подарки к заказу 🎁</h3><p>При заказе 2 ароматов — пробник в подарок. При заказе 4 ароматов — 2 пробника.</p><h3>Бесплатная доставка 🚚</h3><p>При заказе от 100 BYN доставка бесплатна.</p>`},help:{title:"Помощь",content:`<p>Есть вопрос или нужна помощь? Свяжитесь с нашей командой.</p><div class="help-form"><input type="text" placeholder="Ваше имя"><input type="tel" placeholder="Номер телефона"><button class="btn btn-gold">Отправить заявку</button></div>`},returns:{title:"Порядок возврата и обмена",content:`<h3>Порядок возврата и обмена</h3><p>Парфюмерно-косметические товары надлежащего качества не подлежат возврату или обмену.</p><h3>Товар ненадлежащего качества</h3><p>При наличии дефектов вы вправе потребовать возврат средств или обмен.</p><ul><li>Обратиться к продавцу</li><li>Предоставить чек</li><li>Предоставить фото дефекта</li></ul><p>Свяжитесь с нами любым удобным способом.</p>`}};
+function openInfoModal(t){const p=infoPages[t];document.getElementById('infoModalTitle').innerHTML=p.title;document.getElementById('infoModalContent').innerHTML=p.content;document.getElementById('infoModalOverlay').classList.add('open');closeMobileMenu();document.body.style.overflow='hidden';}
+function closeInfoModal(){document.getElementById('infoModalOverlay').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='infoModalOverlay')closeInfoModal();});
+
+</script>
+
+<div class="modal-overlay" id="infoModalOverlay"><div class="modal" style="max-width:900px"><div class="modal-info" style="max-height:90vh"><button class="modal-close" onclick="closeInfoModal()">✕</button><div class="modal-brand">AROMAGIC.PRO</div><h2 class="modal-title" id="infoModalTitle"></h2><div class="modal-description" id="infoModalContent"></div></div></div></div>
+</body>
+</html>
